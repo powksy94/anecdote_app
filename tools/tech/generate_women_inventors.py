@@ -5,14 +5,15 @@ from urllib.parse import quote
 # n=name, inv=invention, cc=ISO2 country code(s) ("/"-joined when several), yr=lifespan (birth-death,
 # or "YYYY-" if still living; None if undocumented, the app then shows a localized note),
 # ctx=era/social context (None when no reliable documented context exists, the app then hides the
-# line), fa=fact, im=imageUrl
+# line), fa=fact, im=imageUrl, fc=True to show the whole image (BoxFit.contain) when a portrait
+# crop would cut the head (full-length engravings)
 #
 # Content is written in ENGLISH (source language for the app's translation pipeline, see
 # content_loader.dart), with no em/en dash as a separator in the fact text.
 # Excluded on purpose: women already in pioneerWoman (Ada Lovelace, Hedy Lamarr, Marie Curie,
 # Katherine Johnson...).
 
-HEADERS = {"User-Agent": "DailyFactsApp/1.0 (matthieuuzan@gmail.com)"}
+HEADERS = {"User-Agent": "DailyFactsApp/1.0 (https://powksy.com/daily-facts)"}
 
 # Overrides where the name doesn't map cleanly to its Wikipedia article title.
 WIKI_EN = {
@@ -70,7 +71,7 @@ records = [
      "ctx": "In the 1940s, babies wore cloth diapers under rubber pants notorious for causing rashes. Donovan later earned a Yale architecture degree in 1958, one of only three women in her class.",
      "fa": "Fed up with soaked bedding, Marion Donovan cut up a shower curtain to make a waterproof diaper cover called the Boater. Manufacturers turned it down, so she made it herself, and it became a hit at Saks Fifth Avenue. She sold the rights in 1951 for $1 million, yet paper companies then dismissed her disposable diaper idea as unnecessary."},
 
-    {"n": 'Maria the Jewess', "inv": 'Bain-marie', "cc": 'EG', "yr": 'c. 1st-3rd century AD',
+    {"n": 'Maria the Jewess', "inv": 'Bain-marie', "cc": 'EG', "yr": 'c. 1st-3rd century AD', "fc": True,
      "ctx": "Almost everything known about her comes from the later alchemist Zosimos of Panopolis, and even her dates are uncertain.",
      "fa": 'Long before any cookbook, the Alexandrian alchemist Maria the Jewess is credited with a double-walled heating vessel that gave gentle, even heat. French cooks still use her name for it today: the bain-marie, or "Mary\'s bath". She is also linked to the kerotakis, a device for heating substances and collecting their vapors.'},
 
