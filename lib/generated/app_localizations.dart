@@ -1858,6 +1858,18 @@ abstract class AppLocalizations {
   /// **'Legendary Inventors'**
   String get categoryLegendaryInventor;
 
+  /// No description provided for @categoryEverydayObject.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday Objects'**
+  String get categoryEverydayObject;
+
+  /// No description provided for @categoryUnsungInventor.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsung Inventors'**
+  String get categoryUnsungInventor;
+
   /// No description provided for @noteLifeDatesUndocumented.
   ///
   /// In en, this message translates to:

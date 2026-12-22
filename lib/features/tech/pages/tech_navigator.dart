@@ -22,6 +22,7 @@ abstract class TechNavigator {
                 categories: const [
                   ContentType.greatInvention,
                   ContentType.accidentalInvention,
+                  ContentType.everydayObject,
                 ],
                 adService: adService,
               ),
@@ -40,6 +41,7 @@ abstract class TechNavigator {
                 hubType: ContentType.techInventorsHub,
                 categories: const [
                   ContentType.legendaryInventor,
+                  ContentType.unsungInventor,
                   ContentType.womanInventor,
                 ],
                 adService: adService,

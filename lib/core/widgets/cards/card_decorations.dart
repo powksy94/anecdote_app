@@ -240,5 +240,9 @@ Widget buildCardDecoration(ContentType type) {
       return _doubleIcon(Icons.auto_fix_high_rounded, Icons.science_rounded);
     case ContentType.legendaryInventor:
       return _doubleIcon(Icons.workspace_premium_rounded, Icons.lightbulb_rounded);
+    case ContentType.everydayObject:
+      return _doubleIcon(Icons.kitchen_rounded, Icons.lightbulb_rounded);
+    case ContentType.unsungInventor:
+      return _doubleIcon(Icons.person_search_rounded, Icons.lightbulb_rounded);
   }
 }

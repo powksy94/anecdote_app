@@ -123,4 +123,6 @@ enum ContentType {
   womanInventor,
   accidentalInvention,
   legendaryInventor,
+  everydayObject,
+  unsungInventor,
 }

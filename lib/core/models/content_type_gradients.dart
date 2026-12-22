@@ -229,6 +229,10 @@ extension ContentTypeGradients on ContentType {
         return [const Color(0xFF3E1F00), const Color(0xFFF57C00)];
       case ContentType.legendaryInventor:
         return [const Color(0xFF1A1040), const Color(0xFF5E35B1)];
+      case ContentType.everydayObject:
+        return [const Color(0xFF0B2E13), const Color(0xFF43A047)];
+      case ContentType.unsungInventor:
+        return [const Color(0xFF002A2E), const Color(0xFF00838F)];
     }
   }
 }

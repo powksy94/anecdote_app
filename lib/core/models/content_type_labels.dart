@@ -116,6 +116,8 @@ extension ContentTypeLabels on ContentType {
       case ContentType.womanInventor:        return 'Women Inventors';
       case ContentType.accidentalInvention:  return 'Accidental Inventions';
       case ContentType.legendaryInventor:    return 'Legendary Inventors';
+      case ContentType.everydayObject:       return 'Everyday Objects';
+      case ContentType.unsungInventor:       return 'Unsung Inventors';
     }
   }
 
@@ -234,6 +236,8 @@ extension ContentTypeLabels on ContentType {
       case ContentType.womanInventor:        return loc.categoryWomanInventor;
       case ContentType.accidentalInvention:  return loc.categoryAccidentalInvention;
       case ContentType.legendaryInventor:    return loc.categoryLegendaryInventor;
+      case ContentType.everydayObject:       return loc.categoryEverydayObject;
+      case ContentType.unsungInventor:       return loc.categoryUnsungInventor;
     }
   }
 }

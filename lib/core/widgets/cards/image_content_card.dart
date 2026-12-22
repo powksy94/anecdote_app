@@ -50,6 +50,7 @@ class _ImageContentCardState extends State<ImageContentCard> {
     ContentType.sportLegendaryEvent,
     ContentType.womanInventor,
     ContentType.legendaryInventor,
+    ContentType.unsungInventor,
   };
 
   static const _copyrightTypes = {
@@ -162,6 +163,7 @@ class _ImageContentCardState extends State<ImageContentCard> {
     ContentType.chineseDynasty,
     ContentType.greatInvention,
     ContentType.accidentalInvention,
+    ContentType.everydayObject,
   };
 
   Alignment get _imageAlignment => _personTypes.contains(widget.contentType)

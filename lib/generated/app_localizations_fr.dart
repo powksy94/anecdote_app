@@ -942,6 +942,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get categoryLegendaryInventor => 'Inventeurs légendaires';
 
   @override
+  String get categoryEverydayObject => 'Objets du quotidien';
+
+  @override
+  String get categoryUnsungInventor => 'Inventeurs méconnus';
+
+  @override
   String get noteLifeDatesUndocumented =>
       'Les dates de naissance et de décès ne sont pas documentées dans les sources consultées, elles ne sont donc pas affichées.';
 }

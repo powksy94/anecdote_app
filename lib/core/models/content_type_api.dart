@@ -121,6 +121,8 @@ extension ContentTypeApi on ContentType {
       case ContentType.womanInventor:
       case ContentType.accidentalInvention:
       case ContentType.legendaryInventor:
+      case ContentType.everydayObject:
+      case ContentType.unsungInventor:
         return '';
     }
   }

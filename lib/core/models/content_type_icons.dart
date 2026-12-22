@@ -116,6 +116,8 @@ extension ContentTypeIcons on ContentType {
       case ContentType.womanInventor:          return Icons.woman_rounded;
       case ContentType.accidentalInvention:    return Icons.auto_fix_high_rounded;
       case ContentType.legendaryInventor:      return Icons.workspace_premium_rounded;
+      case ContentType.everydayObject:         return Icons.kitchen_rounded;
+      case ContentType.unsungInventor:         return Icons.person_search_rounded;
     }
   }
 }
