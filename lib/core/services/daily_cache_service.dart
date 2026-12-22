@@ -1,5 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
+import '../l10n/app_languages.dart';
 import '../models/content_type.dart';
 import '../models/content_data.dart';
 
@@ -87,8 +88,8 @@ class DailyCacheService {
     if (locale != null) {
       await prefs.remove(_keyFor(type, locale: locale));
     } else {
-      for (final loc in ['en', 'fr', 'es']) {
-        await prefs.remove(_keyFor(type, locale: loc));
+      for (final language in kAppLanguages) {
+        await prefs.remove(_keyFor(type, locale: language.cacheCode));
       }
     }
   }
@@ -96,8 +97,8 @@ class DailyCacheService {
   Future<void> clearAllCache() async {
     final prefs = await SharedPreferences.getInstance();
     for (final type in ContentType.values) {
-      for (final locale in ['en', 'fr', 'es']) {
-        await prefs.remove(_keyFor(type, locale: locale));
+      for (final language in kAppLanguages) {
+        await prefs.remove(_keyFor(type, locale: language.cacheCode));
       }
     }
   }

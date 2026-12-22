@@ -14,7 +14,8 @@ class FavoriteDetailSheet extends StatelessWidget {
     final theme = Theme.of(context);
     final loc = AppLocalizations.of(context)!;
     final gradient = fact.contentType.gradient;
-    final locale = Localizations.localeOf(context).languageCode;
+    // Full locale ("pt_BR") so regional date formats are kept
+    final locale = Localizations.localeOf(context).toString();
     final savedDate = DateFormat.yMMMMd(locale).format(fact.savedAt);
 
     return DraggableScrollableSheet(

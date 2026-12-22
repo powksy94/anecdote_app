@@ -21,7 +21,8 @@ class _FavoritesPageState extends State<FavoritesPage> {
   String get _uid => FirebaseAuth.instance.currentUser!.uid;
 
   String _monthLabel(BuildContext context) {
-    final locale = Localizations.localeOf(context).languageCode;
+    // Full locale ("pt_BR") so regional date formats are kept
+    final locale = Localizations.localeOf(context).toString();
     return DateFormat.yMMMM(locale).format(DateTime.now());
   }
 

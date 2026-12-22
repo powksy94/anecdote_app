@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/config/env.dart';
+import '../../../core/l10n/app_language_for.dart';
 import '../../../generated/app_localizations.dart';
 import '../../../core/models/content_data.dart';
 import '../../../core/models/content_type.dart';
@@ -34,16 +35,17 @@ class _CinemaCardState extends State<CinemaCard> {
   String? _translatedContext;
   bool _translatingContext = false;
 
-  Future<void> _translateContext(String locale) async {
+  /// [targetLang] is the Google Translate code (pt-PT vs pt for Brazil), null for English.
+  Future<void> _translateContext(String? targetLang) async {
     if (_translatingContext || _translatedContext != null) return;
     final raw = widget.contentData?.details ?? '';
     final contextLine = raw.split('\n').where((l) => l.startsWith('📖')).firstOrNull;
-    if (contextLine == null || locale == 'en') return;
+    if (contextLine == null || targetLang == null) return;
     final contextText = contextLine.substring(contextLine.indexOf(' ') + 1);
     _translatingContext = true;
     try {
       final ts = TranslationService(apiKey: Env.googleTranslateKey);
-      final translated = await ts.translateText(contextText, locale);
+      final translated = await ts.translateText(contextText, targetLang);
       if (mounted) setState(() => _translatedContext = translated);
     } catch (_) {
     } finally {
@@ -189,7 +191,9 @@ class _CinemaCardState extends State<CinemaCard> {
                         _showDubbing = !_showDubbing;
                         if (_showDubbing) _showDetails = true;
                       });
-                      if (_showDubbing) _translateContext(locale);
+                      if (_showDubbing) {
+                        _translateContext(appLanguageFor(Localizations.localeOf(context)).translateCode);
+                      }
                     },
                     content: dubbed,
                     contentStyle: theme.textTheme.bodyMedium?.copyWith(

@@ -1,5 +1,7 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import './core/l10n/locale_override_service.dart';
+import './core/l10n/resolve_app_locale.dart';
 import './core/navigation/root_gate.dart';
 import './features/settings/services/notification_preference_service.dart';
 import './generated/app_localizations.dart';
@@ -64,24 +66,32 @@ class _AnecdoteAppState extends State<AnecdoteApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      navigatorKey: navigatorKey,
-      scaffoldMessengerKey: scaffoldMessengerKey,
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      themeMode: ThemeMode.system,
-      theme: ThemeData(
-        brightness: Brightness.light,
-        useMaterial3: true,
-        colorSchemeSeed: Colors.indigo,
+    // Rebuilds the whole app when the language is changed in settings.
+    return ValueListenableBuilder<Locale?>(
+      valueListenable: LocaleOverrideService.locale,
+      builder: (context, localeOverride, _) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        navigatorKey: navigatorKey,
+        scaffoldMessengerKey: scaffoldMessengerKey,
+        // null = device language; otherwise the manual choice from settings
+        locale: localeOverride,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        // English fallback instead of Flutter's "first supported locale"
+        localeListResolutionCallback: resolveAppLocale,
+        themeMode: ThemeMode.system,
+        theme: ThemeData(
+          brightness: Brightness.light,
+          useMaterial3: true,
+          colorSchemeSeed: Colors.indigo,
+        ),
+        darkTheme: ThemeData(
+          brightness: Brightness.dark,
+          useMaterial3: true,
+          colorSchemeSeed: Colors.indigo,
+        ),
+        home: const RootGate(),
       ),
-      darkTheme: ThemeData(
-        brightness: Brightness.dark,
-        useMaterial3: true,
-        colorSchemeSeed: Colors.indigo,
-      ),
-      home: const RootGate(),
     );
   }
 }

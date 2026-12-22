@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import '../config/env.dart';
+import '../l10n/app_language.dart';
+import '../l10n/app_language_for.dart';
+import '../l10n/app_languages.dart';
 import '../../features/auth/pages/login_page.dart';
 import '../../features/favorites/controllers/favorite_toggle_controller.dart';
 import '../../generated/app_localizations.dart';
@@ -28,7 +31,7 @@ class _ContentPageState extends State<ContentPage> {
   bool isLoading = true;
   bool hasError = false;
   String errorMessage = '';
-  String _locale = 'en';
+  AppLanguage _language = kAppLanguages.first;
   bool _isFavorited = false;
 
   @override
@@ -45,9 +48,10 @@ class _ContentPageState extends State<ContentPage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final newLocale = Localizations.localeOf(context).languageCode;
-    if (newLocale != _locale) {
-      _locale = newLocale;
+    // Full locale (not just languageCode) so pt-PT and pt-BR stay distinct
+    final newLanguage = appLanguageFor(Localizations.localeOf(context));
+    if (newLanguage.cacheCode != _language.cacheCode) {
+      _language = newLanguage;
       _loadContent();
     } else if (contentData == null) {
       _loadContent();
@@ -59,7 +63,7 @@ class _ContentPageState extends State<ContentPage> {
     final l10n = AppLocalizations.of(context)!;
     try {
       final result = await _loader.load(
-        l10n: l10n, locale: _locale, forceRefresh: forceRefresh);
+        l10n: l10n, language: _language, forceRefresh: forceRefresh);
       final favorited = await _favoriteCtrl.isFavorite(
           widget.contentType, result.preview);
       if (!mounted) return;

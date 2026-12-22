@@ -1,4 +1,5 @@
 import '../../generated/app_localizations.dart';
+import '../l10n/app_language.dart';
 import '../models/content_type.dart';
 import '../models/content_data.dart';
 import '../services/api_service.dart';
@@ -77,16 +78,16 @@ class ContentLoader {
     return true;
   }
 
-  /// Retourne le contenu du jour dans [locale]. Si [forceRefresh] est vrai,
+  /// Retourne le contenu du jour dans [language]. Si [forceRefresh] est vrai,
   /// ignore tout cache existant et réécrit la valeur sauvegardée.
   Future<ContentData> load({
     required AppLocalizations l10n,
-    required String locale,
+    required AppLanguage language,
     bool forceRefresh = false,
   }) async {
     final cached = forceRefresh || contentType.isCinemaType
         ? null
-        : await cacheService.getTodayContent(contentType, locale: locale);
+        : await cacheService.getTodayContent(contentType, locale: language.cacheCode);
     if (_isUsable(cached)) return cached!;
 
     ContentData? englishContent = forceRefresh || contentType.isCinemaType
@@ -99,16 +100,17 @@ class ContentLoader {
       await cacheService.saveTodayContent(contentType, englishContent, locale: 'en');
     }
 
-    if (locale == 'en' || contentType.isCinemaType) {
+    final targetLang = language.translateCode;
+    if (targetLang == null || contentType.isCinemaType) {
       return englishContent!;
     }
 
     final finalContent = await translationService.translateContent(
       _applyLocaleUnits(englishContent!, l10n),
-      targetLang: locale,
+      targetLang: targetLang,
       skipPreview: contentType.hasUntranslatablePreview,
     );
-    await cacheService.saveTodayContent(contentType, finalContent, locale: locale);
+    await cacheService.saveTodayContent(contentType, finalContent, locale: language.cacheCode);
     return finalContent;
   }
 }

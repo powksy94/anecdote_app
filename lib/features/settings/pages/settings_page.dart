@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../generated/app_localizations.dart';
+import '../widgets/settings_language_tile.dart';
 import '../widgets/settings_notification_tile.dart';
 import '../widgets/settings_sound_tile.dart';
 import '../widgets/settings_terms_footer.dart';
@@ -16,6 +17,8 @@ class SettingsPage extends StatelessWidget {
       // still sits at the bottom whenever there is spare height.
       body: const CustomScrollView(
         slivers: [
+          SliverToBoxAdapter(child: SettingsLanguageTile()),
+          SliverToBoxAdapter(child: Divider(height: 1)),
           SliverToBoxAdapter(child: SettingsSoundTile()),
           SliverToBoxAdapter(child: Divider(height: 1)),
           SliverToBoxAdapter(child: SettingsNotificationTile()),

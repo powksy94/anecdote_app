@@ -247,6 +247,8 @@
   "settingsNotificationsSubtitle": "Receive alerts about new content and news",
   "settingsOpenSystemSettings": "Open phone settings to fully block notifications",
   "settingsTermsOfService": "Terms of Service",
+  "settingsLanguageTitle": "Language",
+  "settingsLanguageDevice": "Device language",
   "favoriteSavedOn": "Saved on {date}",
   "@favoriteSavedOn": { "placeholders": { "date": { "type": "String" } } },
   "categoryMusicHub": "Music",

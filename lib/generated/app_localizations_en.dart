@@ -755,6 +755,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTermsOfService => 'Terms of Service';
 
   @override
+  String get settingsLanguageTitle => 'Language';
+
+  @override
+  String get settingsLanguageDevice => 'Device language';
+
+  @override
   String favoriteSavedOn(String date) {
     return 'Saved on $date';
   }

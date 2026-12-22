@@ -1528,6 +1528,18 @@ abstract class AppLocalizations {
   /// **'Terms of Service'**
   String get settingsTermsOfService;
 
+  /// No description provided for @settingsLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguageTitle;
+
+  /// No description provided for @settingsLanguageDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Device language'**
+  String get settingsLanguageDevice;
+
   /// No description provided for @favoriteSavedOn.
   ///
   /// In en, this message translates to:

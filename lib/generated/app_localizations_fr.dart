@@ -767,6 +767,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsTermsOfService => 'Conditions d\'utilisation';
 
   @override
+  String get settingsLanguageTitle => 'Langue';
+
+  @override
+  String get settingsLanguageDevice => 'Langue de l\'appareil';
+
+  @override
   String favoriteSavedOn(String date) {
     return 'Sauvegardé le $date';
   }

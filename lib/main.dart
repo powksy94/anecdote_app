@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import './app.dart';
+import 'core/l10n/locale_override_service.dart';
 import 'features/settings/services/notification_preference_service.dart';
 import 'features/subscription/services/purchase_service.dart';
 
@@ -38,6 +39,9 @@ void main() async {
       sound: true,
     );
   }
+
+  // Manual language choice from settings (null = follow the device language)
+  await LocaleOverrideService.init();
 
   await PurchaseService.configure();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
