@@ -42,6 +42,7 @@ class DailyCacheService {
           warningLevel: data['warningLevel'] as String?,
           imageNote: data['imageNote'] as String?,
           lifeDatesUndocumented: data['lifeDatesUndocumented'] as bool? ?? false,
+          imageFitContain: data['imageFitContain'] as bool? ?? false,
         );
       }
       return null;
@@ -76,6 +77,7 @@ class DailyCacheService {
       if (content.warningLevel != null) 'warningLevel': content.warningLevel,
       if (content.imageNote != null) 'imageNote': content.imageNote,
       if (content.lifeDatesUndocumented) 'lifeDatesUndocumented': true,
+      if (content.imageFitContain) 'imageFitContain': true,
     };
     await prefs.setString(_keyFor(type, locale: locale), jsonEncode(data));
   }

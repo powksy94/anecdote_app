@@ -2,6 +2,7 @@
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter/material.dart';
 import '../../../generated/app_localizations.dart';
+import '../../utils/is_svg_render.dart';
 
 class ImageHeader extends StatefulWidget {
   final String? imageUrl;
@@ -171,7 +172,12 @@ class _ImageHeaderState extends State<ImageHeader> {
   Widget build(BuildContext context) => ClipRRect(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         child: widget.imageUrl != null
-            ? CachedNetworkImage(
+            ? ColoredBox(
+                // Light backdrop so black-on-transparent diagrams stay readable in dark mode
+                color: isSvgRender(widget.imageUrl!)
+                    ? const Color(0xFFF2F2F2)
+                    : Colors.transparent,
+                child: CachedNetworkImage(
                 key: ValueKey('${widget.imageUrl}#$_retryCount'),
                 imageUrl: widget.imageUrl!,
                 height: widget.height,
@@ -186,6 +192,7 @@ class _ImageHeaderState extends State<ImageHeader> {
                   }
                   return _fallback();
                 },
+                ),
               )
             : _fallback(),
       );

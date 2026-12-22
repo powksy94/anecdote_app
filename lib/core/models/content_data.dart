@@ -31,6 +31,8 @@ class ContentData {
   final String? imageNote;
   // Shows the localized "dates not documented" note on person cards with no known lifespan
   final bool lifeDatesUndocumented;
+  // Shows the whole image (BoxFit.contain) when a portrait crop would cut the head
+  final bool imageFitContain;
   // Terms that must not be translated (e.g. game titles, player names)
   final List<String> protectedTerms;
 
@@ -57,6 +59,7 @@ class ContentData {
     this.warningLevel,
     this.imageNote,
     this.lifeDatesUndocumented = false,
+    this.imageFitContain = false,
     this.protectedTerms = const [],
   });
 

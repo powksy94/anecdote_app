@@ -4,17 +4,18 @@ import 'package:flutter/services.dart';
 
 // n=name, inv=invention, cc=ISO2 country code(s) ("/"-joined when several),
 // yr=lifespan (null if undocumented), ctx=era context (null if no reliable documented
-// context exists), fa=fact, im=imageUrl
+// context exists), fa=fact, im=imageUrl, fc=show the whole image (full-length portraits)
 
 class WomanInventorData {
   final String name, invention, countryCode, fact;
   final String? years;
   final String? context;
   final String? imageUrl;
+  final bool imageFitContain;
 
   const WomanInventorData({
     required this.name, required this.invention, required this.countryCode, required this.fact,
-    this.years, this.context, this.imageUrl,
+    this.years, this.context, this.imageUrl, this.imageFitContain = false,
   });
 
   factory WomanInventorData.fromJson(Map<String, dynamic> j) => WomanInventorData(
@@ -25,6 +26,7 @@ class WomanInventorData {
     years:       j['yr']  as String?,
     context:     j['ctx'] as String?,
     imageUrl:    (j['im'] as String?)?.isEmpty == true ? null : j['im'] as String?,
+    imageFitContain: j['fc'] as bool? ?? false,
   );
 }
 

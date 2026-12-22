@@ -172,7 +172,8 @@ class _ImageContentCardState extends State<ImageContentCard> {
 
   double get _imageHeight => _personTypes.contains(widget.contentType) ? 280 : 200;
 
-  BoxFit get _boxFit => _containTypes.contains(widget.contentType)
+  BoxFit get _boxFit => _containTypes.contains(widget.contentType) ||
+          widget.contentData?.imageFitContain == true
       ? BoxFit.contain
       : BoxFit.cover;
 

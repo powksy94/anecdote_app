@@ -22,6 +22,7 @@ class WomanInventorService {
       imageUrl: w.imageUrl,
       noImageMessage: w.imageUrl == null ? '👤 No portrait available for this inventor' : null,
       lifeDatesUndocumented: w.years == null,
+      imageFitContain: w.imageFitContain,
     );
   }
 }

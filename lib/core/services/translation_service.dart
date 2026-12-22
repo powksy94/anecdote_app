@@ -156,6 +156,7 @@ class TranslationService {
       warningLevel: content.warningLevel,
       imageNote: translatedImageNote,
       lifeDatesUndocumented: content.lifeDatesUndocumented,
+      imageFitContain: content.imageFitContain,
       protectedTerms: content.protectedTerms,
     );
   }
