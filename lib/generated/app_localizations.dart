@@ -5,9 +5,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_pt.dart';
 
 // ignore_for_file: type=lint
 
@@ -95,9 +98,13 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('de'),
     Locale('en'),
     Locale('es'),
-    Locale('fr')
+    Locale('fr'),
+    Locale('it'),
+    Locale('pt'),
+    Locale('pt', 'BR')
   ];
 
   /// No description provided for @appTitle.
@@ -1141,7 +1148,7 @@ abstract class AppLocalizations {
   /// No description provided for @themesSelectedCount.
   ///
   /// In en, this message translates to:
-  /// **'{count} topic(s) selected'**
+  /// **'{count, plural, =1{1 topic selected} other{{count} topics selected}}'**
   String themesSelectedCount(int count);
 
   /// No description provided for @authErrorUserNotFound.
@@ -1887,6 +1894,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Birth and death dates are not documented in the sources we checked, so they are not shown.'**
   String get noteLifeDatesUndocumented;
+
+  /// No description provided for @cinemaTimingOpeningAct.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening act'**
+  String get cinemaTimingOpeningAct;
+
+  /// No description provided for @cinemaTimingFinalScene.
+  ///
+  /// In en, this message translates to:
+  /// **'Final scene'**
+  String get cinemaTimingFinalScene;
+
+  /// No description provided for @cinemaTimingFinalAct.
+  ///
+  /// In en, this message translates to:
+  /// **'Final act'**
+  String get cinemaTimingFinalAct;
+
+  /// No description provided for @cinemaTimingOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening'**
+  String get cinemaTimingOpening;
+
+  /// No description provided for @cinemaTimingTitleCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Title card'**
+  String get cinemaTimingTitleCard;
+
+  /// No description provided for @cinemaTimingClimax.
+  ///
+  /// In en, this message translates to:
+  /// **'Climax'**
+  String get cinemaTimingClimax;
+
+  /// No description provided for @cinemaTimingAct1.
+  ///
+  /// In en, this message translates to:
+  /// **'Act 1'**
+  String get cinemaTimingAct1;
+
+  /// No description provided for @cinemaTimingAct2.
+  ///
+  /// In en, this message translates to:
+  /// **'Act 2'**
+  String get cinemaTimingAct2;
+
+  /// No description provided for @cinemaTimingAct3.
+  ///
+  /// In en, this message translates to:
+  /// **'Act 3'**
+  String get cinemaTimingAct3;
 }
 
 class _AppLocalizationsDelegate
@@ -1899,22 +1960,46 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'es', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+        'de',
+        'en',
+        'es',
+        'fr',
+        'it',
+        'pt'
+      ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when language+country codes are specified.
+  switch (locale.languageCode) {
+    case 'pt':
+      {
+        switch (locale.countryCode) {
+          case 'BR':
+            return AppLocalizationsPtBr();
+        }
+        break;
+      }
+  }
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
     case 'es':
       return AppLocalizationsEs();
     case 'fr':
       return AppLocalizationsFr();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'pt':
+      return AppLocalizationsPt();
   }
 
   throw FlutterError(

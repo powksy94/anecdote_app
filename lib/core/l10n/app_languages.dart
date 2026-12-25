@@ -11,4 +11,9 @@ const kAppLanguages = <AppLanguage>[
   AppLanguage(locale: Locale('en'), nativeName: 'English',  cacheCode: 'en', translateCode: null),
   AppLanguage(locale: Locale('fr'), nativeName: 'Français', cacheCode: 'fr', translateCode: 'fr'),
   AppLanguage(locale: Locale('es'), nativeName: 'Español',  cacheCode: 'es', translateCode: 'es'),
+  AppLanguage(locale: Locale('de'), nativeName: 'Deutsch',  cacheCode: 'de', translateCode: 'de'),
+  AppLanguage(locale: Locale('it'), nativeName: 'Italiano', cacheCode: 'it', translateCode: 'it'),
+  // Google Translate: "pt-PT" is European Portuguese, plain "pt" is Brazilian.
+  AppLanguage(locale: Locale('pt'),       nativeName: 'Português (Portugal)', cacheCode: 'pt_PT', translateCode: 'pt-PT'),
+  AppLanguage(locale: Locale('pt', 'BR'), nativeName: 'Português (Brasil)',   cacheCode: 'pt_BR', translateCode: 'pt'),
 ];

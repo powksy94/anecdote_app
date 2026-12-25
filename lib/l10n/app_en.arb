@@ -181,7 +181,7 @@
   "registerStep3Title": "What are you interested in?",
   "registerStep3Subtitle": "Step 3 of 3 — Choose at least 3 topics",
   "chooseAtLeast3": "Choose at least 3 topics",
-  "themesSelectedCount": "{count} topic(s) selected",
+  "themesSelectedCount": "{count, plural, =1{1 topic selected} other{{count} topics selected}}",
   "@themesSelectedCount": { "placeholders": { "count": { "type": "int" } } },
   "authErrorUserNotFound": "No account found for this email.",
   "authErrorWrongPassword": "Incorrect password.",
@@ -307,5 +307,14 @@
   "categoryLegendaryInventor": "Legendary Inventors",
   "categoryEverydayObject": "Everyday Objects",
   "categoryUnsungInventor": "Unsung Inventors",
-  "noteLifeDatesUndocumented": "Birth and death dates are not documented in the sources we checked, so they are not shown."
+  "noteLifeDatesUndocumented": "Birth and death dates are not documented in the sources we checked, so they are not shown.",
+  "cinemaTimingOpeningAct": "Opening act",
+  "cinemaTimingFinalScene": "Final scene",
+  "cinemaTimingFinalAct": "Final act",
+  "cinemaTimingOpening": "Opening",
+  "cinemaTimingTitleCard": "Title card",
+  "cinemaTimingClimax": "Climax",
+  "cinemaTimingAct1": "Act 1",
+  "cinemaTimingAct2": "Act 2",
+  "cinemaTimingAct3": "Act 3"
 }

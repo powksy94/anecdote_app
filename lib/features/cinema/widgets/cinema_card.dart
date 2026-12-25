@@ -5,6 +5,7 @@ import '../../../generated/app_localizations.dart';
 import '../../../core/models/content_data.dart';
 import '../../../core/models/content_type.dart';
 import '../../../core/services/translation_service.dart';
+import '../services/cinema_timing_labels.dart';
 import './cinema_header.dart';
 import './cinema_toggle_section.dart';
 import './cinema_timer_badge.dart';
@@ -63,42 +64,15 @@ class _CinemaCardState extends State<CinemaCard> {
     }
   }
 
-  static const _timingLabels = {
-    'fr': {
-      'Opening act': "Acte d'ouverture",
-      'Final scene': 'Scène finale',
-      'Final act':   'Acte final',
-      'Opening':     'Ouverture',
-      'Title card':  'Carton titre',
-      'Climax':      'Climax',
-      'Act 1':       'Acte 1',
-      'Act 2':       'Acte 2',
-      'Act 3':       'Acte 3',
-    },
-    'es': {
-      'Opening act': 'Acto de apertura',
-      'Final scene': 'Escena final',
-      'Final act':   'Acto final',
-      'Opening':     'Apertura',
-      'Title card':  'Título',
-      'Climax':      'Clímax',
-      'Act 1':       'Acto 1',
-      'Act 2':       'Acto 2',
-      'Act 3':       'Acto 3',
-    },
-  };
-
-  String _localizeTimingLine(String line, String locale) {
-    final map = _timingLabels[locale];
-    if (map == null) return line;
+  String _localizeTimingLine(String line, AppLocalizations loc) {
     String result = line;
-    for (final e in map.entries) {
+    for (final e in cinemaTimingLabels(loc).entries) {
       result = result.replaceAll(e.key, e.value);
     }
     return result;
   }
 
-  String _localizedDetails(String locale, bool hasDubbing) {
+  String _localizedDetails(String locale, bool hasDubbing, AppLocalizations loc) {
     final raw = widget.contentData?.details ?? '';
     if (!_showDubbing) return raw;
     final lines = raw.split('\n');
@@ -119,7 +93,7 @@ class _CinemaCardState extends State<CinemaCard> {
     // Traduit le label de timing (⏱️)
     for (int i = 0; i < lines.length; i++) {
       if (lines[i].startsWith('⏱️')) {
-        lines[i] = _localizeTimingLine(lines[i], locale);
+        lines[i] = _localizeTimingLine(lines[i], loc);
         break;
       }
     }
@@ -210,7 +184,7 @@ class _CinemaCardState extends State<CinemaCard> {
                     accentColor: widget.accentColor,
                     isExpanded: _showDetails,
                     onTap: () => setState(() => _showDetails = !_showDetails),
-                    content: _localizedDetails(locale, hasDubbing),
+                    content: _localizedDetails(locale, hasDubbing, loc),
                     contentStyle: theme.textTheme.bodyMedium?.copyWith(height: 1.6),
                   ),
                 ],

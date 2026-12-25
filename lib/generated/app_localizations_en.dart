@@ -549,7 +549,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String themesSelectedCount(int count) {
-    return '$count topic(s) selected';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count topics selected',
+      one: '1 topic selected',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -940,4 +946,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noteLifeDatesUndocumented =>
       'Birth and death dates are not documented in the sources we checked, so they are not shown.';
+
+  @override
+  String get cinemaTimingOpeningAct => 'Opening act';
+
+  @override
+  String get cinemaTimingFinalScene => 'Final scene';
+
+  @override
+  String get cinemaTimingFinalAct => 'Final act';
+
+  @override
+  String get cinemaTimingOpening => 'Opening';
+
+  @override
+  String get cinemaTimingTitleCard => 'Title card';
+
+  @override
+  String get cinemaTimingClimax => 'Climax';
+
+  @override
+  String get cinemaTimingAct1 => 'Act 1';
+
+  @override
+  String get cinemaTimingAct2 => 'Act 2';
+
+  @override
+  String get cinemaTimingAct3 => 'Act 3';
 }
